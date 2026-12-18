@@ -6,6 +6,17 @@
   (touchstart)="onScreenClick()"
   aria-label="فتح الدعوة"
 >
+  <!-- Sunlit Neoclassical Palace Facade Backdrop -->
+  <div class="courtyard-bg" #courtyardBgEl aria-hidden="true">
+    <img
+      src="images/intro/palace_facade.jpg"
+      alt=""
+      class="courtyard-img"
+      decoding="async"
+    />
+    <div class="courtyard-atmosphere"></div>
+  </div>
+
   <!-- Top Music Controls -->
   <header class="top-controls">
     <button
@@ -53,6 +64,7 @@
 
   <!-- 3D Architectural Portal Stage (Exact 3:4 Proportions) -->
   <div class="door-stage" #doorStageEl>
+    <div class="door-ground-shadow" aria-hidden="true"></div>
     <div class="door-ambient" aria-hidden="true"></div>
 
     <!-- Layer 1 (Deepest): Sunlit Conservatory Hall & Volumetric Light -->
@@ -199,7 +211,7 @@
       draggable="false"
     />
 
-    <!-- Layer 4 (Interactive CTA): Royal Gold Padlock & Pill -->
+    <!-- Layer 4 (Interactive CTA): Photorealistic Antique-Brass Padlock & Pill -->
     <div class="lock-anchor">
       <button
         class="royal-door-lock"
@@ -211,48 +223,46 @@
         aria-label="اضغط لفتح دعوة الزفاف"
       >
         <div class="lock-float" #lockFloatEl>
-      <!-- Lock Shackle / Loop -->
-      <div class="lock-shackle" #shackleEl>
-        <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
-          <path
-            d="M9 30 V16 C9 8.8 14.8 3 22 3 C29.2 3 35 8.8 35 16 V30"
-            stroke="url(#shackleGold)"
-            stroke-width="5"
-            stroke-linecap="round"
-          />
-          <defs>
-            <linearGradient id="shackleGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF0CC" />
-              <stop offset="50%" stop-color="#D4A038" />
-              <stop offset="100%" stop-color="#8F6215" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
+          <!-- Brass Mounting Clasp Ring Behind Shackle -->
+          <span class="lock-hasp-ring" aria-hidden="true"></span>
 
-      <!-- Lock Body / Royal Seal -->
-      <div class="lock-body" #lockBodyEl>
-        <div class="lock-sheen" #lockSheenEl></div>
-        <div class="lock-ring-outer"></div>
-        <div class="lock-ring-inner">
-          <div class="lock-monogram">
-            <span class="mono-letter">م</span>
-            <span class="mono-heart">♡</span>
-            <span class="mono-letter">أ</span>
+          <!-- Real Sculpted Brass Padlock Assembly (2:3) -->
+          <div class="padlock-assembly">
+            <img
+              src="images/intro/lock_shackle.png"
+              alt=""
+              class="lock-shackle-img"
+              #shackleEl
+              draggable="false"
+            />
+            <div class="lock-body-wrap" #lockBodyEl>
+              <img
+                src="images/intro/lock_body.png"
+                alt=""
+                class="lock-body-img"
+                draggable="false"
+              />
+              <div class="lock-sheen" #lockSheenEl aria-hidden="true"></div>
+              <!-- Debossed Engraved Monogram (م ♡ أ) -->
+              <div class="lock-monogram" aria-hidden="true">
+                <span class="mono-letter mono-meem">م</span>
+                <svg class="mono-heart-svg" viewBox="0 0 16 14" fill="none">
+                  <path
+                    d="M8 12.6C7.1 11.7 1.4 7.7 1.4 4.2C1.4 2.2 3 0.8 4.9 0.8C6.1 0.8 7.2 1.5 8 2.5C8.8 1.5 9.9 0.8 11.1 0.8C13 0.8 14.6 2.2 14.6 4.2C14.6 7.7 8.9 11.7 8 12.6Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span class="mono-letter mono-alef">أ</span>
+              </div>
+            </div>
           </div>
-          <div class="lock-keyhole">
-            <span class="keyhole-dot"></span>
-            <span class="keyhole-slot"></span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Pill Label Beneath Lock -->
-      <div class="lock-label-pill">
-        <span class="pulse-dot"></span>
-        <span class="label-text">اضغط لفتح الدعوة</span>
-        <span class="label-icon">✦</span>
-      </div>
+          <!-- Pill Label Beneath Lock -->
+          <div class="lock-label-pill">
+            <span class="pulse-dot"></span>
+            <span class="label-text">اضغط لفتح الدعوة</span>
+            <span class="label-icon">✦</span>
+          </div>
         </div>
       </button>
     </div>

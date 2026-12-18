@@ -27,30 +27,32 @@
   position: absolute;
   pointer-events: none;
   z-index: 10;
-  width: clamp(95px, 22vw, 155px);
+  width: clamp(130px, 30vw, 200px);
   height: auto;
-  opacity: 0.95;
-  filter: drop-shadow(0 2px 8px rgba(50, 75, 105, 0.12));
+  opacity: 0.96;
+  filter: drop-shadow(0 2px 6px rgba(50, 75, 105, 0.1));
 }
 
 .corner-tl {
-  top: -6px;
-  left: -6px;
+  top: 2px;
+  left: 2px;
+  width: clamp(145px, 33vw, 218px);
 }
 
 .corner-tr {
-  top: -6px;
-  right: -6px;
+  top: 2px;
+  right: 2px;
+  width: clamp(145px, 33vw, 218px);
 }
 
 .corner-bl {
-  bottom: -6px;
-  left: -6px;
+  bottom: -8px;
+  left: -8px;
 }
 
 .corner-br {
-  bottom: -6px;
-  right: -6px;
+  bottom: -8px;
+  right: -8px;
 }
 
 /* Outer Arch Frame with Gold Hairline Border */
@@ -468,7 +470,34 @@ a.trio-item,
   }
 
   .botanical-corner {
-    width: 70px;
+    width: 110px;
+  }
+
+  .corner-tl,
+  .corner-tr {
+    width: 122px;
+    top: 0;
+  }
+
+  .corner-tl {
+    left: 0;
+  }
+
+  .corner-tr {
+    right: 0;
+  }
+
+  .corner-bl,
+  .corner-br {
+    bottom: -6px;
+  }
+
+  .corner-bl {
+    left: -6px;
+  }
+
+  .corner-br {
+    right: -6px;
   }
 
   .gold-calligraphy-basmala {

@@ -31,6 +31,7 @@ export class IntroDoorComponent implements OnDestroy {
   readonly musicPlaying = signal(false);
 
   readonly doorStageRef = viewChild<ElementRef<HTMLElement>>('doorStageEl');
+  readonly courtyardBgRef = viewChild<ElementRef<HTMLElement>>('courtyardBgEl');
   readonly leftLeafRef = viewChild<ElementRef<HTMLElement>>('leftLeafEl');
   readonly rightLeafRef = viewChild<ElementRef<HTMLElement>>('rightLeafEl');
   readonly leftShadeRef = viewChild<ElementRef<HTMLElement>>('leftShadeEl');
@@ -60,6 +61,7 @@ export class IntroDoorComponent implements OnDestroy {
       if (!isPlatformBrowser(this.platformId)) return;
 
       this.animationService.init();
+      document.documentElement.style.overflowY = 'hidden';
       document.body.style.overflow = 'hidden';
       this.audioEl = document.getElementById('wedding-audio') as HTMLAudioElement;
 
@@ -146,6 +148,7 @@ export class IntroDoorComponent implements OnDestroy {
     this.playAudioDirectly();
 
     if (this.animationService.prefersReducedMotion) {
+      document.documentElement.style.overflowY = '';
       document.body.style.overflow = '';
       this.isOpen.set(true);
       this.doorOpened.emit();
@@ -156,6 +159,7 @@ export class IntroDoorComponent implements OnDestroy {
     this.idleTween = null;
 
     const stage = this.doorStageRef()?.nativeElement;
+    const courtyardBg = this.courtyardBgRef()?.nativeElement;
     const leftLeaf = this.leftLeafRef()?.nativeElement;
     const rightLeaf = this.rightLeafRef()?.nativeElement;
     const leftShade = this.leftShadeRef()?.nativeElement;
@@ -175,6 +179,7 @@ export class IntroDoorComponent implements OnDestroy {
     const lockSheen = this.lockSheenRef()?.nativeElement;
 
     if (!stage || !leftLeaf || !rightLeaf) {
+      document.documentElement.style.overflowY = '';
       document.body.style.overflow = '';
       this.isOpen.set(true);
       this.doorOpened.emit();
@@ -257,7 +262,18 @@ export class IntroDoorComponent implements OnDestroy {
       );
     }
 
-    // Phase 4: Smooth camera push-in through the open archway into the main invitation
+    // Phase 4: Smooth camera push-in through the open archway with subtle background parallax
+    if (courtyardBg) {
+      tl.to(
+        courtyardBg,
+        {
+          scale: 1.09,
+          duration: 0.95,
+          ease: 'power2.in',
+        },
+        2.15
+      );
+    }
     tl.to(
       stage,
       {
@@ -269,6 +285,7 @@ export class IntroDoorComponent implements OnDestroy {
     );
     tl.call(
       () => {
+        document.documentElement.style.overflowY = '';
         document.body.style.overflow = '';
         this.isOpen.set(true);
         this.doorOpened.emit();
@@ -291,6 +308,7 @@ export class IntroDoorComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     if (isPlatformBrowser(this.platformId)) {
+      document.documentElement.style.overflowY = '';
       document.body.style.overflow = '';
     }
     this.removeInteractionListener();
