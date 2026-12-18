@@ -30,19 +30,37 @@ export class IntroDoorComponent implements OnDestroy {
   readonly isOpening = signal(false);
   readonly musicPlaying = signal(false);
 
-  readonly doorWrapRef = viewChild<ElementRef>('doorWrapEl');
-  readonly leftLeafRef = viewChild<ElementRef>('leftLeafEl');
-  readonly rightLeafRef = viewChild<ElementRef>('rightLeafEl');
-  readonly openBtnRef = viewChild<ElementRef>('openBtnEl');
+  readonly doorStageRef = viewChild<ElementRef<HTMLElement>>('doorStageEl');
+  readonly leftLeafRef = viewChild<ElementRef<HTMLElement>>('leftLeafEl');
+  readonly rightLeafRef = viewChild<ElementRef<HTMLElement>>('rightLeafEl');
+  readonly leftShadeRef = viewChild<ElementRef<HTMLElement>>('leftShadeEl');
+  readonly rightShadeRef = viewChild<ElementRef<HTMLElement>>('rightShadeEl');
+  readonly leftRimRef = viewChild<ElementRef<HTMLElement>>('leftRimEl');
+  readonly rightRimRef = viewChild<ElementRef<HTMLElement>>('rightRimEl');
+  readonly leftShadowRef = viewChild<ElementRef<HTMLElement>>('leftShadowEl');
+  readonly rightShadowRef = viewChild<ElementRef<HTMLElement>>('rightShadowEl');
+  readonly seamLightRef = viewChild<ElementRef<HTMLElement>>('seamLightEl');
+  readonly lightMotesRef = viewChild<ElementRef<HTMLElement>>('lightMotesEl');
+  readonly hallBackdropRef = viewChild<ElementRef<HTMLElement>>('hallBackdropEl');
+  readonly hallGlowRef = viewChild<ElementRef<HTMLElement>>('hallGlowEl');
+  readonly doorPreviewRef = viewChild<ElementRef<HTMLElement>>('doorPreviewEl');
+  readonly openBtnRef = viewChild<ElementRef<HTMLElement>>('openBtnEl');
+  readonly lockFloatRef = viewChild<ElementRef<HTMLElement>>('lockFloatEl');
+  readonly shackleRef = viewChild<ElementRef<HTMLElement>>('shackleEl');
+  readonly lockBodyRef = viewChild<ElementRef<HTMLElement>>('lockBodyEl');
+  readonly lockSheenRef = viewChild<ElementRef<HTMLElement>>('lockSheenEl');
 
   private audioEl: HTMLAudioElement | null = null;
   private userInteractionHandler: ((e?: Event) => void) | null = null;
+  private idleTween: gsap.core.Tween | null = null;
+  private openTimeline: gsap.core.Timeline | null = null;
 
   constructor() {
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
 
       this.animationService.init();
+      document.body.style.overflow = 'hidden';
       this.audioEl = document.getElementById('wedding-audio') as HTMLAudioElement;
 
       if (this.audioEl) {
@@ -50,12 +68,12 @@ export class IntroDoorComponent implements OnDestroy {
         this.audioEl.volume = 1.0;
       }
 
-      // Pulse lock animation
-      const openBtn = this.openBtnRef()?.nativeElement;
-      if (openBtn && !this.animationService.prefersReducedMotion) {
-        gsap.to(openBtn, {
-          y: -4,
-          duration: 1.5,
+      // Gentle floating cue on the inner visual wrapper so button hit-box stays static
+      const lockFloat = this.lockFloatRef()?.nativeElement;
+      if (lockFloat && !this.animationService.prefersReducedMotion) {
+        this.idleTween = gsap.to(lockFloat, {
+          y: -5,
+          duration: 1.6,
           yoyo: true,
           repeat: -1,
           ease: 'sine.inOut',
@@ -70,10 +88,8 @@ export class IntroDoorComponent implements OnDestroy {
   private setupAudioAutoplay(): void {
     if (!this.audioEl) return;
 
-    // 1. Attempt standard unmuted play
     this.playAudioDirectly();
 
-    // 2. Setup universal user-gesture listeners across window and document
     this.userInteractionHandler = () => {
       this.playAudioDirectly();
       this.removeInteractionListener();
@@ -122,7 +138,7 @@ export class IntroDoorComponent implements OnDestroy {
     }
   }
 
-  /** Step: User taps the lock -> Unlocks, Arch opens in 3D, preview revealed, music plays */
+  /** Choreographed 3D Unlock -> Crack of Light -> Inward Door Swing -> Camera Push-In */
   openDoor(): void {
     if (this.isOpen() || this.isOpening()) return;
 
@@ -130,16 +146,136 @@ export class IntroDoorComponent implements OnDestroy {
     this.playAudioDirectly();
 
     if (this.animationService.prefersReducedMotion) {
+      document.body.style.overflow = '';
       this.isOpen.set(true);
       this.doorOpened.emit();
       return;
     }
 
-    // After the door opening sequence completes (approx 2s), transition to main page
-    setTimeout(() => {
+    this.idleTween?.kill();
+    this.idleTween = null;
+
+    const stage = this.doorStageRef()?.nativeElement;
+    const leftLeaf = this.leftLeafRef()?.nativeElement;
+    const rightLeaf = this.rightLeafRef()?.nativeElement;
+    const leftShade = this.leftShadeRef()?.nativeElement;
+    const rightShade = this.rightShadeRef()?.nativeElement;
+    const leftRim = this.leftRimRef()?.nativeElement;
+    const rightRim = this.rightRimRef()?.nativeElement;
+    const leftShadow = this.leftShadowRef()?.nativeElement;
+    const rightShadow = this.rightShadowRef()?.nativeElement;
+    const seamLight = this.seamLightRef()?.nativeElement;
+    const motes = this.lightMotesRef()?.nativeElement;
+    const hallBackdrop = this.hallBackdropRef()?.nativeElement;
+    const hallGlow = this.hallGlowRef()?.nativeElement;
+    const doorPreview = this.doorPreviewRef()?.nativeElement;
+    const openBtn = this.openBtnRef()?.nativeElement;
+    const shackle = this.shackleRef()?.nativeElement;
+    const lockBody = this.lockBodyRef()?.nativeElement;
+    const lockSheen = this.lockSheenRef()?.nativeElement;
+
+    if (!stage || !leftLeaf || !rightLeaf) {
+      document.body.style.overflow = '';
       this.isOpen.set(true);
       this.doorOpened.emit();
-    }, 2000);
+      return;
+    }
+
+    const tl = gsap.timeline();
+    this.openTimeline = tl;
+
+    // Phase 1: Tactile lock press + gold sheen + shackle pop
+    if (openBtn) {
+      tl.to(openBtn, { scale: 0.94, duration: 0.1, ease: 'power2.out' }, 0);
+      tl.to(openBtn, { scale: 1, duration: 0.14, ease: 'back.out(2)' }, 0.1);
+    }
+    if (lockSheen) {
+      tl.to(lockSheen, { x: '260%', duration: 0.42, ease: 'power2.inOut' }, 0.04);
+    }
+    if (shackle) {
+      tl.to(shackle, { y: -13, rotation: -28, duration: 0.3, ease: 'back.out(2)' }, 0.12);
+    }
+    if (lockBody) {
+      tl.to(lockBody, { y: 4, duration: 0.14, ease: 'power1.out' }, 0.16);
+    }
+    if (openBtn) {
+      tl.to(
+        openBtn,
+        { y: 34, opacity: 0, scale: 0.88, duration: 0.34, ease: 'power2.in' },
+        0.34
+      );
+    }
+
+    // Phase 2: Initial crack — doors part slightly + warm golden seam light spills out
+    tl.to(leftLeaf, { rotationY: 7, duration: 0.38, ease: 'power2.out' }, 0.42);
+    tl.to(rightLeaf, { rotationY: -7, duration: 0.38, ease: 'power2.out' }, 0.42);
+    if (leftRim && rightRim) {
+      tl.to([leftRim, rightRim], { opacity: 0.95, duration: 0.35, ease: 'power2.out' }, 0.44);
+    }
+    if (seamLight) {
+      tl.to(
+        seamLight,
+        { opacity: 0.95, scaleX: 1, duration: 0.45, ease: 'power2.out' },
+        0.44
+      );
+    }
+
+    // Phase 3: Heavy 3D inward door swing + dynamic shading + sunlit hall + invitation reveal
+    tl.to(leftLeaf, { rotationY: 84, duration: 1.35, ease: 'power3.inOut' }, 0.72);
+    tl.to(rightLeaf, { rotationY: -84, duration: 1.35, ease: 'power3.inOut' }, 0.72);
+
+    if (leftShade && rightShade) {
+      tl.to([leftShade, rightShade], { opacity: 0.42, duration: 1.25, ease: 'power2.inOut' }, 0.78);
+    }
+    if (leftRim && rightRim) {
+      tl.to([leftRim, rightRim], { opacity: 0.25, duration: 0.8, ease: 'power1.out' }, 1.25);
+    }
+    if (leftShadow && rightShadow) {
+      tl.to(
+        [leftShadow, rightShadow],
+        { opacity: 0.8, scaleX: 0.65, duration: 1.2, ease: 'power2.inOut' },
+        0.75
+      );
+    }
+    if (seamLight) {
+      tl.to(seamLight, { opacity: 0.2, scaleX: 2.1, duration: 0.9, ease: 'power2.out' }, 0.95);
+    }
+    if (hallBackdrop) {
+      tl.to(hallBackdrop, { scale: 1, duration: 1.45, ease: 'power2.out' }, 0.72);
+    }
+    if (hallGlow) {
+      tl.to(hallGlow, { opacity: 0.88, duration: 1.1, ease: 'power2.out' }, 0.75);
+    }
+    if (motes) {
+      tl.to(motes, { opacity: 1, y: -18, duration: 1.4, ease: 'sine.out' }, 0.85);
+    }
+    if (doorPreview) {
+      tl.to(
+        doorPreview,
+        { opacity: 1, scale: 1, duration: 0.85, ease: 'power2.out' },
+        1.05
+      );
+    }
+
+    // Phase 4: Smooth camera push-in through the open archway into the main invitation
+    tl.to(
+      stage,
+      {
+        scale: 1.24,
+        duration: 0.95,
+        ease: 'power2.in',
+      },
+      2.15
+    );
+    tl.call(
+      () => {
+        document.body.style.overflow = '';
+        this.isOpen.set(true);
+        this.doorOpened.emit();
+      },
+      [],
+      2.35
+    );
   }
 
   /** Toggle background music */
@@ -154,6 +290,11 @@ export class IntroDoorComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.style.overflow = '';
+    }
     this.removeInteractionListener();
+    this.idleTween?.kill();
+    this.openTimeline?.kill();
   }
 }

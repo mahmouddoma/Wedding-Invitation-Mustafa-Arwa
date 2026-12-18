@@ -6,11 +6,12 @@
   (touchstart)="onScreenClick()"
   aria-label="فتح الدعوة"
 >
-  <!-- Top Controls -->
+  <!-- Top Music Controls -->
   <header class="top-controls">
     <button
       class="control-btn music-btn"
-      (click)="toggleMusic()"
+      type="button"
+      (click)="$event.stopPropagation(); toggleMusic()"
       [attr.aria-label]="musicPlaying() ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى'"
       [class.playing]="musicPlaying()"
     >
@@ -50,193 +51,168 @@
     </button>
   </header>
 
-  <!-- Architectural Gate Wrap -->
-  <div class="door-wrap" [class.open]="isOpening()" #doorWrapEl>
-    <div class="door-ambient"></div>
+  <!-- 3D Architectural Portal Stage (Exact 3:4 Proportions) -->
+  <div class="door-stage" #doorStageEl>
+    <div class="door-ambient" aria-hidden="true"></div>
 
-    <!-- Arch Keystone & Top Molding -->
-    <div class="door-arch-frame">
-      <div class="arch-keystone">
-        <span class="keystone-gem">✦</span>
-      </div>
-    </div>
-    <div class="door-inner-arch"></div>
-
-    <!-- Left Column with Capital & Base -->
-    <div class="door-column door-column-left">
-      <span class="column-capital"></span>
-      <span class="column-ring top-ring"></span>
-      <span class="column-ring bottom-ring"></span>
-      <span class="column-base"></span>
-    </div>
-
-    <!-- Right Column with Capital & Base -->
-    <div class="door-column door-column-right">
-      <span class="column-capital"></span>
-      <span class="column-ring top-ring"></span>
-      <span class="column-ring bottom-ring"></span>
-      <span class="column-base"></span>
-    </div>
-
-    <!-- Door Threshold Step -->
-    <div class="door-threshold"></div>
-
-    <!-- Opening Light Flare -->
-    <div class="door-opening-light"></div>
-
-    <!-- Inside Door Preview (Revealed when doors swing open) -->
-    <div class="door-preview" id="doorPreview" aria-hidden="true">
-      <p class="door-preview-title">{{ config.invitationTitle }}</p>
-      <p class="door-preview-basmala">{{ config.bismillah }}</p>
-      <p class="door-preview-line">{{ config.invitationIntro }}</p>
-
-      <div class="door-preview-names">
-        <span class="door-person">
-          <strong>{{ config.groomName }}</strong>
-        </span>
-        <span class="love-rings-wrapper">
-          <svg
-            class="love-rings-svg"
-            viewBox="0 0 38 28"
-            width="32"
-            height="24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="ringGoldDoor" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F3D382" />
-                <stop offset="50%" stop-color="#C9922B" />
-                <stop offset="100%" stop-color="#8F6215" />
-              </linearGradient>
-            </defs>
-            <ellipse
-              cx="13.5"
-              cy="14.5"
-              rx="8.5"
-              ry="9.5"
-              stroke="url(#ringGoldDoor)"
-              stroke-width="2.2"
-              transform="rotate(-15 13.5 14.5)"
-            />
-            <ellipse
-              cx="24.5"
-              cy="14.5"
-              rx="8.5"
-              ry="9.5"
-              stroke="url(#ringGoldDoor)"
-              stroke-width="2.2"
-              transform="rotate(15 24.5 14.5)"
-            />
-            <path
-              d="M19 4 L20.2 7 L23 8 L20.2 9 L19 12 L17.8 9 L15 8 L17.8 7 Z"
-              fill="#FFFDF8"
-              stroke="url(#ringGoldDoor)"
-              stroke-width="0.8"
-            />
-            <path
-              d="M19 12.5 C18.2 11.3 16.5 11.3 15.6 12.3 C14.6 13.5 14.8 15.5 16.8 17.5 C18 18.7 19 19.7 19 19.7 C19 19.7 20 18.7 21.2 17.5 C23.2 15.5 23.4 13.5 22.4 12.3 C21.5 11.3 19.8 11.3 19 12.5 Z"
-              fill="url(#ringGoldDoor)"
-            />
-          </svg>
-        </span>
-        <span class="door-person">
-          <strong>{{ config.brideName }}</strong>
-        </span>
+    <!-- Layer 1 (Deepest): Sunlit Conservatory Hall & Volumetric Light -->
+    <div class="doorway-opening">
+      <div class="hall-backdrop" #hallBackdropEl aria-hidden="true">
+        <img
+          src="images/intro/interior_hall.jpg"
+          alt=""
+          class="hall-image"
+          decoding="async"
+        />
+        <div class="hall-sun-glow" #hallGlowEl></div>
       </div>
 
-      <p class="door-preview-greeting">
-        {{ config.invitationSubline }}
-      </p>
+      <!-- Vertical Golden Light Beam (Streams through center seam as doors part) -->
+      <div class="seam-light-beam" #seamLightEl aria-hidden="true"></div>
 
-      <div class="door-preview-date">
-        <span>الجمعة، 2 أكتوبر 2026</span>
-        <i>•</i>
-        <span>{{ config.weddingTime }}</span>
+      <!-- Subtle Floating Golden Dust Motes -->
+      <div class="light-motes" #lightMotesEl aria-hidden="true">
+        <span class="mote m1"></span>
+        <span class="mote m2"></span>
+        <span class="mote m3"></span>
+        <span class="mote m4"></span>
+        <span class="mote m5"></span>
+        <span class="mote m6"></span>
       </div>
+
+      <!-- Inside Door Preview (Revealed cleanly inside the sunlit doorway) -->
+      <div class="door-preview" #doorPreviewEl id="doorPreview" aria-hidden="true">
+        <div class="door-preview-veil">
+          <p class="door-preview-title">{{ config.invitationTitle }}</p>
+          <p class="door-preview-basmala">{{ config.bismillah }}</p>
+          <p class="door-preview-line">{{ config.invitationIntro }}</p>
+
+          <div class="door-preview-names">
+            <span class="door-person">
+              <strong>{{ config.groomName }}</strong>
+            </span>
+            <span class="love-rings-wrapper">
+              <svg
+                class="love-rings-svg"
+                viewBox="0 0 38 28"
+                width="30"
+                height="22"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="ringGoldDoor" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F3D382" />
+                    <stop offset="50%" stop-color="#C9922B" />
+                    <stop offset="100%" stop-color="#8F6215" />
+                  </linearGradient>
+                </defs>
+                <ellipse
+                  cx="13.5"
+                  cy="14.5"
+                  rx="8.5"
+                  ry="9.5"
+                  stroke="url(#ringGoldDoor)"
+                  stroke-width="2.2"
+                  transform="rotate(-15 13.5 14.5)"
+                />
+                <ellipse
+                  cx="24.5"
+                  cy="14.5"
+                  rx="8.5"
+                  ry="9.5"
+                  stroke="url(#ringGoldDoor)"
+                  stroke-width="2.2"
+                  transform="rotate(15 24.5 14.5)"
+                />
+                <path
+                  d="M19 4 L20.2 7 L23 8 L20.2 9 L19 12 L17.8 9 L15 8 L17.8 7 Z"
+                  fill="#FFFDF8"
+                  stroke="url(#ringGoldDoor)"
+                  stroke-width="0.8"
+                />
+                <path
+                  d="M19 12.5 C18.2 11.3 16.5 11.3 15.6 12.3 C14.6 13.5 14.8 15.5 16.8 17.5 C18 18.7 19 19.7 19 19.7 C19 19.7 20 18.7 21.2 17.5 C23.2 15.5 23.4 13.5 22.4 12.3 C21.5 11.3 19.8 11.3 19 12.5 Z"
+                  fill="url(#ringGoldDoor)"
+                />
+              </svg>
+            </span>
+            <span class="door-person">
+              <strong>{{ config.brideName }}</strong>
+            </span>
+          </div>
+
+          <p class="door-preview-greeting">
+            {{ config.invitationSubline }}
+          </p>
+
+          <div class="door-preview-date">
+            <span>الجمعة، 2 أكتوبر 2026</span>
+            <i>•</i>
+            <span>{{ config.weddingTime }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Floor Shadows Cast by Swinging Doors -->
+      <div class="door-floor-shadow shadow-left" #leftShadowEl aria-hidden="true"></div>
+      <div class="door-floor-shadow shadow-right" #rightShadowEl aria-hidden="true"></div>
     </div>
 
-    <!-- 3D Double Doors (Left and Right Wings) -->
-    <div class="door-leaf door-leaf-left" #leftLeafEl>
-      <!-- Hinges -->
-      <span class="door-hinge hinge-top"></span>
-      <span class="door-hinge hinge-mid"></span>
-      <span class="door-hinge hinge-bottom"></span>
-
-      <div class="door-leaf-inner">
-        <!-- Top Arched Panel -->
-        <div class="door-panel door-panel-top">
-          <span class="panel-inner-bevel"></span>
-          <span class="panel-rosette">✦</span>
-        </div>
-
-        <!-- Middle Decorative Accent -->
-        <div class="door-panel door-panel-mid">
-          <span class="panel-inner-bevel"></span>
-        </div>
-
-        <!-- Bottom Panel -->
-        <div class="door-panel door-panel-bottom">
-          <span class="panel-inner-bevel"></span>
-          <span class="panel-rosette">✦</span>
-        </div>
-
-        <!-- Left Handle & Escutcheon -->
-        <div class="door-handle door-handle-left">
-          <span class="handle-plate"></span>
-          <span class="handle-bar"></span>
-          <span class="handle-keyhole"></span>
-        </div>
+    <!-- Layer 2 (3D Hinged Slabs): Left & Right Photorealistic Door Leaves -->
+    <div class="door-leaves-plane">
+      <!-- Left Door Wing -->
+      <div class="door-leaf-3d door-leaf-left" #leftLeafEl>
+        <img
+          src="images/intro/door_left.png"
+          alt=""
+          class="door-leaf-img"
+          draggable="false"
+        />
+        <div class="door-leaf-shade" #leftShadeEl></div>
+        <div class="door-leaf-rim-light" #leftRimEl></div>
+        <!-- 3D Inner Wood & Brass Edge Thickness -->
+        <div class="door-edge-slab edge-left" aria-hidden="true"></div>
       </div>
-    </div>
 
-    <!-- Right Door Leaf -->
-    <div class="door-leaf door-leaf-right" #rightLeafEl>
-      <!-- Hinges -->
-      <span class="door-hinge hinge-top"></span>
-      <span class="door-hinge hinge-mid"></span>
-      <span class="door-hinge hinge-bottom"></span>
-
-      <div class="door-leaf-inner">
-        <!-- Top Arched Panel -->
-        <div class="door-panel door-panel-top">
-          <span class="panel-inner-bevel"></span>
-          <span class="panel-rosette">✦</span>
-        </div>
-
-        <!-- Middle Decorative Accent -->
-        <div class="door-panel door-panel-mid">
-          <span class="panel-inner-bevel"></span>
-        </div>
-
-        <!-- Bottom Panel -->
-        <div class="door-panel door-panel-bottom">
-          <span class="panel-inner-bevel"></span>
-          <span class="panel-rosette">✦</span>
-        </div>
-
-        <!-- Right Handle & Escutcheon -->
-        <div class="door-handle door-handle-right">
-          <span class="handle-plate"></span>
-          <span class="handle-bar"></span>
-          <span class="handle-keyhole"></span>
-        </div>
+      <!-- Right Door Wing -->
+      <div class="door-leaf-3d door-leaf-right" #rightLeafEl>
+        <img
+          src="images/intro/door_right.png"
+          alt=""
+          class="door-leaf-img"
+          draggable="false"
+        />
+        <div class="door-leaf-shade" #rightShadeEl></div>
+        <div class="door-leaf-rim-light" #rightRimEl></div>
+        <!-- 3D Inner Wood & Brass Edge Thickness -->
+        <div class="door-edge-slab edge-right" aria-hidden="true"></div>
       </div>
     </div>
 
-    <!-- Royal Interactive Wedding Lock (اضغط لفتح الدعوة) -->
-    <button
-      class="royal-door-lock"
-      id="openInvitation"
-      type="button"
-      #openBtnEl
-      (click)="openDoor()"
-      [disabled]="isOpen() || isOpening()"
-      [class.unlocking]="isOpening()"
-      aria-label="اضغط لفتح دعوة الزفاف"
-    >
+    <!-- Layer 3 (Foreground): Carved Limestone Archway, Florals & Threshold -->
+    <img
+      src="images/intro/portal_frame.png"
+      alt=""
+      class="portal-frame-img"
+      aria-hidden="true"
+      draggable="false"
+    />
+
+    <!-- Layer 4 (Interactive CTA): Royal Gold Padlock & Pill -->
+    <div class="lock-anchor">
+      <button
+        class="royal-door-lock"
+        id="openInvitation"
+        type="button"
+        #openBtnEl
+        (click)="$event.stopPropagation(); openDoor()"
+        [disabled]="isOpen() || isOpening()"
+        aria-label="اضغط لفتح دعوة الزفاف"
+      >
+        <div class="lock-float" #lockFloatEl>
       <!-- Lock Shackle / Loop -->
-      <div class="lock-shackle">
+      <div class="lock-shackle" #shackleEl>
         <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
           <path
             d="M9 30 V16 C9 8.8 14.8 3 22 3 C29.2 3 35 8.8 35 16 V30"
@@ -255,7 +231,8 @@
       </div>
 
       <!-- Lock Body / Royal Seal -->
-      <div class="lock-body">
+      <div class="lock-body" #lockBodyEl>
+        <div class="lock-sheen" #lockSheenEl></div>
         <div class="lock-ring-outer"></div>
         <div class="lock-ring-inner">
           <div class="lock-monogram">
@@ -276,7 +253,9 @@
         <span class="label-text">اضغط لفتح الدعوة</span>
         <span class="label-icon">✦</span>
       </div>
-    </button>
+        </div>
+      </button>
+    </div>
   </div>
 </section>
 
